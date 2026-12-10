@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}StudentMate{% endblock %}</title><link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}"></head><body>
+<aside class="sidebar"><a class="logo" href="/"> <i>S</i> StudentMate</a><small class="nav-label">STUDY SPACE</small>
+<a class="nav-link" href="/">⌂ &nbsp; Dashboard</a><a class="nav-link" href="/tasks">✓ &nbsp; Task Planner</a><a class="nav-link" href="/notes">▤ &nbsp; My Notes</a><a class="nav-link" href="/timetable">▦ &nbsp; Timetable</a><a class="nav-link" href="/gpa">∑ &nbsp; GPA Calculator</a><a class="nav-link" href="/assistant">✧ &nbsp; AI Study Buddy</a>
+<div class="side-bottom"><b>My Study Space</b><small>Learn a little every day</small></div></aside>
+<main class="main"><header class="topbar"><div><small>YOUR PERSONAL STUDY SPACE</small><h2>{% block heading %}Dashboard{% endblock %}</h2></div><span class="date">{{today_label}}</span></header>
+{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}<footer>StudentMate · Made with Python Flask · Keep learning, keep growing.</footer></main></body></html>
